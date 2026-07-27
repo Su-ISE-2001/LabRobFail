@@ -1,6 +1,6 @@
-# SciRobot
+# LabRobFail
 
-SciRobot is a simulation and data-generation project built on **NVIDIA Isaac Sim**, with a primary focus on **Anomaly Injection** for scientific embodied agents.  
+LabRobFail is a simulation and data-generation project built on **NVIDIA Isaac Sim**, with a primary focus on **Anomaly Injection** for scientific embodied agents.  
 Instead of collecting only successful trajectories, SciRobot systematically injects failure modes into laboratory tasks and produces reproducible abnormal trajectories, images, and state logs for anomaly detection, fault diagnosis, and robustness evaluation.
 
 ## Key Features
@@ -14,7 +14,7 @@ Instead of collecting only successful trajectories, SciRobot systematically inje
 
 ## Anomaly Injection (Core Capability)
 
-SciRobot is designed to generate controllable abnormal samples, not just successful demos.  
+LabRobFail is designed to generate controllable abnormal samples, not just successful demos.  
 Current config patterns support multiple failure categories:
 
 - **Pose/geometry deviations**: `fail_position`, `wrong_angle`, `fail_angle_pick`
@@ -41,8 +41,8 @@ These abnormalities can be used for:
 ### 1. Clone the Code
 
 ```bash
-git clone https://github.com/Su-ISE-2001/SciRobo.git
-cd SciRobo
+git clone https://github.com/Su-ISE-2001/LabRobFail.git
+cd LabRobFail
 ```
 
 If you copied the code from another repository, make sure you are in the project root before running commands.
