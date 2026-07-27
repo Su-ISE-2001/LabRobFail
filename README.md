@@ -1,6 +1,6 @@
-# SciRobot
+# LabRobFail
 
-SciRobot 是一个基于 **NVIDIA Isaac Sim** 的实验室机器人仿真与数据构建项目，核心目标是进行**异常注入（Anomaly Injection）**：在标准实验任务中系统性注入失败模式，生成可复现的异常轨迹、图像与状态数据，用于异常检测、故障诊断和鲁棒策略评测。
+LabRobFail 是一个基于 **NVIDIA Isaac Sim** 的实验室机器人仿真与数据构建项目，核心目标是进行**异常注入（Anomaly Injection）**：在标准实验任务中系统性注入失败模式，生成可复现的异常轨迹、图像与状态数据，用于异常检测、故障诊断和鲁棒策略评测。
 
 ## 主要特性
 
@@ -13,7 +13,7 @@ SciRobot 是一个基于 **NVIDIA Isaac Sim** 的实验室机器人仿真与数�
 
 ## 异常注入能力（核心）
 
-SciRobot 不是只跑成功轨迹，而是重点构建“可控异常样本”。当前配置体系支持在多任务中注入不同失效类型，例如：
+LabRobFail 不是只跑成功轨迹，而是重点构建“可控异常样本”。当前配置体系支持在多任务中注入不同失效类型，例如：
 
 - **位姿偏差类**：`fail_position`、`wrong_angle`、`fail_angle_pick`
 - **抓取/交互失败类**：`fail_grasp`、`drop`、`no_pick`、`no_press`
@@ -39,8 +39,8 @@ SciRobot 不是只跑成功轨迹，而是重点构建“可控异常样本”�
 ### 1. 代码下载
 
 ```bash
-git clone https://github.com/Su-ISE-2001/SciRobo.git
-cd SciRobo
+git clone https://github.com/Su-ISE-2001/LabRobFail.git
+cd LabRobFail
 ```
 
 如果你是从其他仓库拷贝过来的代码，请先确认当前目录就是项目根目录。
