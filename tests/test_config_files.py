@@ -20,7 +20,6 @@ OUTPUT:
     - Exit code 0 for all tests passed, 1 for any failures
 """
 
-import os
 import sys
 import yaml
 import subprocess
@@ -30,6 +29,11 @@ import glob
 from pathlib import Path
 from typing import List, Dict, Tuple
 import logging
+
+if __package__:
+    from .runner_output import run_with_logging
+else:
+    from runner_output import run_with_logging
 
 # Setup logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -100,46 +104,13 @@ class ConfigTester:
                 log_f.write("-" * 80 + "\n")
                 log_f.flush()
                 
-                # Run subprocess with real-time output
-                process = subprocess.Popen(
-                    cmd,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.STDOUT,
-                    text=True,
-                    bufsize=0,  # No buffering
-                    universal_newlines=True,
-                    cwd=os.getcwd(),
-                    env=dict(os.environ, PYTHONUNBUFFERED="1")  # Force Python unbuffered
-                )
-                
-                output_lines = []
-                
-                # Read output in real-time
-                while True:
-                    if process.stdout is None:
-                        break
-                    line = process.stdout.readline()
-                    if not line and process.poll() is not None:
-                        break
-                    
-                    if line:
-                        # Write to log file immediately
-                        log_f.write(line)
-                        log_f.flush()
-                        
-                        # Store for return
-                        output_lines.append(line)
-                
-                # Wait for process to complete
-                return_code = process.wait()
-                
+                return_code, output = run_with_logging(cmd, log_f)
+
                 # Write completion info to log
                 log_f.write("-" * 80 + "\n")
                 log_f.write(f"End time: {subprocess.run(['date'], capture_output=True, text=True).stdout.strip()}\n")
                 log_f.write(f"Return code: {return_code}\n")
                 log_f.flush()
-                
-                output = ''.join(output_lines)
                 
                 if return_code == 0:
                     return True, output
